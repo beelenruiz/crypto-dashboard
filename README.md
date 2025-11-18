@@ -1,6 +1,6 @@
 # <div align="center"> ✧ Crypto Dashboard – MING Stack ✧  </div>
 ### <div align="center"> - Belén Ruiz Morales - </div>
-<div align="center"><img width="625" height="260" alt="image" src="https://github.com/user-attachments/assets/1fbdf838-6db4-43d5-b798-f40e2a243a61" /></div>
+<div align="center"><img width="625" height="260" alt="Captura de pantalla 2025-11-17 173131" src="https://github.com/user-attachments/assets/7e5c890d-f7c0-43c9-8d08-fb63b001509e" /></div>
 
 ## 📝 Descripción del Proyecto
 Este proyecto implementa un stack MING ligero (Mosquitto, Node-RED, InfluxDB, Grafana) para capturar y visualizar el precio de Bitcoin (BTC) usando la API pública de CoinGecko.
@@ -57,10 +57,9 @@ docker-compose up -d
 <br>
 
 ## 📸 Imágenes
-<img width="918" height="352" alt="image" src="https://github.com/user-attachments/assets/e15a8c85-5e73-464c-96d4-617c8dbd484c" />
-<img width="1848" height="876" alt="image" src="https://github.com/user-attachments/assets/0710f245-a9e0-4955-866c-762a091d5f3e" />
-<img width="1809" height="404" alt="image" src="https://github.com/user-attachments/assets/da778ff8-0b32-49fe-97e1-075eea0054a9" />
-
+<img width="918" height="352" alt="Captura de pantalla 2025-11-17 175311" src="https://github.com/user-attachments/assets/fac805c7-ac8c-4cf5-a108-a0b3862e5421" />
+<img width="1848" height="876" alt="Captura de pantalla 2025-11-17 190002" src="https://github.com/user-attachments/assets/42ad7a56-2108-4eab-a4c5-884dcf015b14" />
+<img width="1809" height="404" alt="Captura de pantalla 2025-11-17 190034" src="https://github.com/user-attachments/assets/2d1b4d4c-6d63-4638-8bd3-32b4c07cec91" />
 
 ## 👥 Autora
 **Belén Ruiz Morales**,  Estudiante de IA y Big Data.
