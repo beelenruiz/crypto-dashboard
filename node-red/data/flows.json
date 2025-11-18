@@ -1,0 +1,133 @@
+[
+    {
+        "id": "02e6734121f53403",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4c224f915fd14cd7",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": 8086,
+        "protocol": "http",
+        "database": "aula",
+        "name": "crypto_price",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": false
+    },
+    {
+        "id": "60eb1357d118c86d",
+        "type": "inject",
+        "z": "02e6734121f53403",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 80,
+        "wires": [
+            [
+                "995c19f9e2182906"
+            ]
+        ]
+    },
+    {
+        "id": "995c19f9e2182906",
+        "type": "http request",
+        "z": "02e6734121f53403",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 310,
+        "y": 160,
+        "wires": [
+            [
+                "d9f7068d3cb32163"
+            ]
+        ]
+    },
+    {
+        "id": "d9f7068d3cb32163",
+        "type": "function",
+        "z": "02e6734121f53403",
+        "name": "function 1",
+        "func": "let p = msg.payload;\n\nmsg.payload = [\n    {\n      price: p.bitcoin.eur,\n      change_24h: p.bitcoin.eur_24h_change,\n      timestamp: new Date()\n    }\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 240,
+        "wires": [
+            [
+                "8dd0b52dc228c962",
+                "9b867697acfb1746"
+            ]
+        ]
+    },
+    {
+        "id": "8dd0b52dc228c962",
+        "type": "influxdb out",
+        "z": "02e6734121f53403",
+        "influxdb": "4c224f915fd14cd7",
+        "name": "crypto_price",
+        "measurement": "crypto_price",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "sbd",
+        "bucket": "aula",
+        "x": 710,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "9b867697acfb1746",
+        "type": "debug",
+        "z": "02e6734121f53403",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 240,
+        "wires": []
+    }
+]
